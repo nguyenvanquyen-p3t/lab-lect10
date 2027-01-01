@@ -1,0 +1,106 @@
+LECT10 - Actual trace: Key Server + 8 client processes, TCP, LKH, AES-256-GCM, ABAC
+
+000.180s [KEY_SERVER] LKH initialized: capacity N=8, height h=3; C3 outside, seven active members
+000.374s [KEY_SERVER] C1 TCP authenticated; role=Publisher, active=True
+000.375s [C1] TCP listener ready; active=True; local path keys=[7, 3, 1, 0]
+000.549s [KEY_SERVER] C2 TCP authenticated; role=Subscriber, active=True
+000.550s [C2] TCP listener ready; active=True; local path keys=[8, 3, 1, 0]
+000.718s [KEY_SERVER] C3 TCP authenticated; role=Publisher, active=False
+000.718s [C3] TCP listener ready; active=False; local path keys=[]
+000.891s [KEY_SERVER] C4 TCP authenticated; role=Subscriber, active=True
+000.892s [C4] TCP listener ready; active=True; local path keys=[10, 4, 1, 0]
+001.072s [KEY_SERVER] C5 TCP authenticated; role=Subscriber, active=True
+001.072s [C5] TCP listener ready; active=True; local path keys=[11, 5, 2, 0]
+001.239s [KEY_SERVER] C6 TCP authenticated; role=Subscriber, active=True
+001.240s [C6] TCP listener ready; active=True; local path keys=[12, 5, 2, 0]
+001.412s [KEY_SERVER] C7 TCP authenticated; role=Subscriber, active=True
+001.413s [C7] TCP listener ready; active=True; local path keys=[13, 6, 2, 0]
+001.592s [KEY_SERVER] C8 TCP authenticated; role=Subscriber, active=True
+001.592s [C8] TCP listener ready; active=True; local path keys=[14, 6, 2, 0]
+002.818s [KEY_SERVER] LKH initialized: capacity N=8, height h=3; C3 outside, seven active members
+002.990s [KEY_SERVER] C1 TCP authenticated; role=Publisher, active=True
+002.991s [C1] TCP listener ready; active=True; local path keys=[7, 3, 1, 0]
+003.153s [KEY_SERVER] C2 TCP authenticated; role=Subscriber, active=True
+003.154s [C2] TCP listener ready; active=True; local path keys=[8, 3, 1, 0]
+003.322s [KEY_SERVER] C3 TCP authenticated; role=Publisher, active=False
+003.323s [C3] TCP listener ready; active=False; local path keys=[]
+003.505s [KEY_SERVER] C4 TCP authenticated; role=Subscriber, active=True
+003.506s [C4] TCP listener ready; active=True; local path keys=[10, 4, 1, 0]
+003.677s [KEY_SERVER] C5 TCP authenticated; role=Subscriber, active=True
+003.677s [C5] TCP listener ready; active=True; local path keys=[11, 5, 2, 0]
+003.861s [KEY_SERVER] C6 TCP authenticated; role=Subscriber, active=True
+003.862s [C6] TCP listener ready; active=True; local path keys=[12, 5, 2, 0]
+004.030s [KEY_SERVER] C7 TCP authenticated; role=Subscriber, active=True
+004.031s [C7] TCP listener ready; active=True; local path keys=[13, 6, 2, 0]
+004.197s [KEY_SERVER] C8 TCP authenticated; role=Subscriber, active=True
+004.198s [C8] TCP listener ready; active=True; local path keys=[14, 6, 2, 0]
+004.221s [KEY_SERVER] ABAC ALLOW: Subject=C1, Role=Publisher, Action=multicast, Time=09:00; checks={'membership': True, 'subject_role': True, 'action': True, 'time': True}
+004.221s [KEY_SERVER] MULTICAST M1: AES-256-GCM encrypted ONCE under K0 v0; fan-out to 8 listeners
+004.221s [C1] M1 DECRYPTED; held root v0, message root v0
+004.222s [C2] M1 DECRYPTED; held root v0, message root v0
+004.222s [C3] M1 CANNOT DECRYPT; held root vNone, message root v0
+004.222s [C4] M1 DECRYPTED; held root v0, message root v0
+004.222s [C5] M1 DECRYPTED; held root v0, message root v0
+004.222s [C6] M1 DECRYPTED; held root v0, message root v0
+004.222s [C7] M1 DECRYPTED; held root v0, message root v0
+004.222s [C8] M1 DECRYPTED; held root v0, message root v0
+004.236s [KEY_SERVER] JOIN C3: rotate [4, 1, 0]; 3 encrypted blocks <= 3 (h=3)
+004.236s [KEY_SERVER] REKEY K4 under child K10 v0
+004.236s [KEY_SERVER] REKEY K1 under child K3 v0
+004.236s [KEY_SERVER] REKEY K0 under child K2 v0
+004.236s [C1] JOIN epoch 1: updated [0, 1]; active=True; old keys retained if revoked
+004.237s [C2] JOIN epoch 1: updated [0, 1]; active=True; old keys retained if revoked
+004.237s [C3] JOIN epoch 1: updated []; active=True; old keys retained if revoked
+004.237s [C4] JOIN epoch 1: updated [0, 1, 4]; active=True; old keys retained if revoked
+004.237s [C5] JOIN epoch 1: updated [0]; active=True; old keys retained if revoked
+004.237s [C6] JOIN epoch 1: updated [0]; active=True; old keys retained if revoked
+004.237s [C7] JOIN epoch 1: updated [0]; active=True; old keys retained if revoked
+004.237s [KEY_SERVER] BOOTSTRAP C3: private leaf/path keys sent under its individual key
+004.237s [C8] JOIN epoch 1: updated [0]; active=True; old keys retained if revoked
+004.267s [C3] VERIFY M1: CANNOT decrypt using local keys
+004.284s [KEY_SERVER] ABAC ALLOW: Subject=C1, Role=Publisher, Action=multicast, Time=09:00; checks={'membership': True, 'subject_role': True, 'action': True, 'time': True}
+004.284s [KEY_SERVER] MULTICAST M2: AES-256-GCM encrypted ONCE under K0 v1; fan-out to 8 listeners
+004.284s [C1] M2 DECRYPTED; held root v1, message root v1
+004.284s [C2] M2 DECRYPTED; held root v1, message root v1
+004.284s [C3] M2 DECRYPTED; held root v1, message root v1
+004.284s [C5] M2 DECRYPTED; held root v1, message root v1
+004.284s [C4] M2 DECRYPTED; held root v1, message root v1
+004.284s [C6] M2 DECRYPTED; held root v1, message root v1
+004.284s [C7] M2 DECRYPTED; held root v1, message root v1
+004.284s [C8] M2 DECRYPTED; held root v1, message root v1
+004.298s [KEY_SERVER] LEAVE C7: rotate [6, 2, 0]; 5 encrypted blocks <= 6 (h=3)
+004.298s [KEY_SERVER] REKEY K6 under child K14 v0
+004.298s [KEY_SERVER] REKEY K2 under child K5 v0
+004.298s [KEY_SERVER] REKEY K2 under child K6 v1
+004.298s [KEY_SERVER] REKEY K0 under child K1 v1
+004.298s [KEY_SERVER] REKEY K0 under child K2 v1
+004.299s [C1] LEAVE epoch 2: updated [0]; active=True; old keys retained if revoked
+004.299s [C2] LEAVE epoch 2: updated [0]; active=True; old keys retained if revoked
+004.299s [C3] LEAVE epoch 2: updated [0]; active=True; old keys retained if revoked
+004.299s [C4] LEAVE epoch 2: updated [0]; active=True; old keys retained if revoked
+004.299s [C5] LEAVE epoch 2: updated [0, 2]; active=True; old keys retained if revoked
+004.299s [C7] LEAVE epoch 2: updated []; active=False; old keys retained if revoked
+004.299s [C6] LEAVE epoch 2: updated [0, 2]; active=True; old keys retained if revoked
+004.299s [C8] LEAVE epoch 2: updated [0, 2, 6]; active=True; old keys retained if revoked
+004.329s [KEY_SERVER] ABAC ALLOW: Subject=C1, Role=Publisher, Action=multicast, Time=09:00; checks={'membership': True, 'subject_role': True, 'action': True, 'time': True}
+004.329s [KEY_SERVER] MULTICAST M3: AES-256-GCM encrypted ONCE under K0 v2; fan-out to 8 listeners
+004.330s [C1] M3 DECRYPTED; held root v2, message root v2
+004.330s [C2] M3 DECRYPTED; held root v2, message root v2
+004.330s [C3] M3 DECRYPTED; held root v2, message root v2
+004.330s [C4] M3 DECRYPTED; held root v2, message root v2
+004.330s [C5] M3 DECRYPTED; held root v2, message root v2
+004.330s [C6] M3 DECRYPTED; held root v2, message root v2
+004.330s [C8] M3 DECRYPTED; held root v2, message root v2
+004.330s [C7] M3 CANNOT DECRYPT; held root v1, message root v2
+004.332s [C7] VERIFY M3: CANNOT decrypt using local keys
+004.369s [C3] VERIFY M3: CAN decrypt using local keys
+004.401s [C7] VERIFY M2: CAN decrypt using local keys
+004.418s [KEY_SERVER] ABAC DENY: Subject=C2, Role=Subscriber, Action=multicast, Time=09:00; checks={'membership': True, 'subject_role': False, 'action': True, 'time': True}
+004.457s [KEY_SERVER] ABAC DENY: Subject=C1, Role=Publisher, Action=multicast, Time=18:01; checks={'membership': True, 'subject_role': True, 'action': True, 'time': False}
+004.472s [KEY_SERVER] ABAC DENY: Subject=C1, Role=Publisher, Action=delete, Time=09:00; checks={'membership': True, 'subject_role': True, 'action': False, 'time': True}
+
+VERIFY PASS: Join uses 3 encrypted blocks; C3 cannot decrypt past M1.
+VERIFY PASS: Leave uses 5 encrypted blocks <= 2h=6; C7 cannot decrypt future M3.
+VERIFY PASS: C3 can decrypt current M3; revoked C7 still decrypts old M2 with retained keys.
+VERIFY PASS: role/time/action denials create no additional multicast message.
+VERIFY PASS: 9 independent process PIDs; raw KEKs are not logged.
