@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 10 · Secure Group &amp; ABAC</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div><p class="eyebrow">HỆ PHÂN TÁN · LAB 10</p><h1>Secure Group &amp; ABAC</h1></div>
+      <nav aria-label="Tài liệu"><button id="demo" type="button" title="Đặt lại và chạy đủ hai kiểm chứng Join/Leave">Chạy ví dụ</button><a href="/design_report.md" target="_blank">Báo cáo ↗</a><a href="/api/log" download="lkh_abac_trace.log">Tải log</a><button id="reset" class="text-button" type="button">Đặt lại</button></nav>
+    </header>
+    <main>
+      <div class="left-column">
+        <section class="panel membership">
+          <div class="section-title"><h2>1. Thành viên &amp; rekey</h2><span class="muted">8 vị trí · h = 3</span></div>
+          <div class="member-fields"><label>Client<select id="member"></select></label><button id="join" type="button">Join</button><button id="leave" class="secondary" type="button">Leave</button></div>
+          <p id="member-info" class="member-info"></p>
+          <p id="member-path" class="muted"></p>
+        </section>
+        <section class="panel publish-panel">
+          <h2>2. ABAC &amp; gửi multicast</h2>
+          <form id="publish-form">
+            <div class="policy-fields"><label>Subject<select id="sender"></select></label><label>Action<select id="policy-action"><option value="multicast">multicast</option><option value="delete">delete (từ chối)</option></select></label><label>Giờ mô phỏng<input id="time" type="time" value="09:00" required></label></div>
+            <label class="message-label">Nội dung<textarea id="text" rows="2" maxlength="200" required>Xin chào nhóm!</textarea></label>
+            <button id="publish" type="submit">Đánh giá ABAC &amp; gửi</button>
+          </form>
+          <p id="policy-note" class="muted">Publisher · multicast · 08:00–18:00.</p>
+        </section>
+        <section class="panel verify-panel">
+          <h2>3. Thử giải mã bản tin</h2>
+          <div class="verify-fields"><label>Client<select id="verify-member"></select></label><label>Bản tin<select id="message-id"></select></label><button id="verify" class="secondary" type="button">Thử giải mã</button></div>
+          <p class="muted">Thử AES-GCM bằng khóa client đang giữ, kể cả client đã rời nhóm.</p>
+        </section>
+      </div>
+      <section class="panel details">
+        <div class="section-title"><h2>4. Cây khóa LKH</h2><span id="group-status" class="muted">Đang kết nối…</span></div>
+        <svg id="tree" viewBox="0 0 760 200" role="img" aria-label="Cây LKH nhị phân, root K0 và tám lá client"></svg>
+        <div class="tree-info"><span id="rekey-summary">Chưa có rekey.</span><span id="root-fingerprint" class="muted"></span></div>
+        <div id="result" class="result neutral" role="status"><strong>Sẵn sàng</strong><span>Bấm Chạy ví dụ hoặc tự Join C3 để bắt đầu.</span></div>
+        <div class="tabs" role="tablist" aria-label="Chi tiết demo">
+          <button class="tab active" id="tab-trace" role="tab" aria-selected="true" aria-controls="trace-panel" data-tab="trace">Nhật ký</button>
+          <button class="tab" id="tab-keys" role="tab" aria-selected="false" aria-controls="keys-panel" data-tab="keys">Khóa client</button>
+          <button class="tab" id="tab-rekey" role="tab" aria-selected="false" aria-controls="rekey-panel" data-tab="rekey">Rekey mã hóa</button>
+          <button class="tab" id="tab-verify" role="tab" aria-selected="false" aria-controls="verify-panel" data-tab="verify">Kiểm chứng</button>
+        </div>
+        <div id="trace-panel" class="tab-panel" role="tabpanel" aria-labelledby="tab-trace">
+          <div class="toolbar"><label>Lọc<select id="log-filter"><option value="all">Tất cả</option><option value="rekey">Join / Leave / Rekey</option><option value="abac">ABAC / Multicast</option><option value="decrypt">Giải mã / Kiểm chứng</option></select></label><label class="check"><input id="auto-scroll" type="checkbox" checked> Cuộn theo log</label></div>
+          <ol id="trace" class="trace" aria-label="Nhật ký giao thức"></ol>
+        </div>
+        <div id="keys-panel" class="tab-panel scroll-panel" role="tabpanel" aria-labelledby="tab-keys" hidden>
+          <p class="muted">Chỉ hiển thị phiên bản và dấu vân tay SHA-256, không lộ khóa bí mật. Mỗi thành viên có 4 khóa trên đường lá → root.</p>
+          <div class="table-wrap"><table><thead><tr><th>Client / PID</th><th>Trạng thái</th><th>Khóa cục bộ</th><th>Bản tin cuối</th></tr></thead><tbody id="client-keys"></tbody></table></div>
+          <p id="server-info" class="muted"></p>
+        </div>
+        <div id="rekey-panel" class="tab-panel scroll-panel" role="tabpanel" aria-labelledby="tab-rekey" hidden>
+          <p class="muted">Mỗi block là mảng Node_ID / New_KEK đã mã hóa bằng khóa nhánh con. Client chỉ mở block khi giữ đúng child key và phiên bản.</p>
+          <p class="muted">Join: tối đa h = 3 block nhóm, thêm bootstrap riêng cho client mới. Leave: tối đa 2h = 6; thường dùng 5 vì bỏ nhánh của lá đã rời.</p>
+          <pre id="rekey-json">Chưa có rekey.</pre>
+        </div>
+        <div id="verify-panel" class="tab-panel scroll-panel" role="tabpanel" aria-labelledby="tab-verify" hidden>
+          <p class="muted">Client mới không được đọc bản tin cũ; client rời nhóm giữ khóa cũ vẫn không được đọc bản tin mới. Nút Chạy ví dụ kiểm tra cả hai bằng AES-GCM thật.</p>
+          <div id="checks"></div>
+          <p class="muted">C1/C3 có role Publisher. ABAC còn yêu cầu đã là thành viên, Action=multicast và giờ Key Server trong [08:00, 18:00]. Giờ mô phỏng do trang quản trị điều chỉnh.</p>
+          <p class="muted">Demo chỉ giữ đường khóa hiện tại. Client vẫn trong nhóm cũng không mở lại bản tin dùng root cũ sau rekey; bài lab không triển khai kho khóa lịch sử.</p>
+        </div>
+      </section>
+    </main>
+    <footer><span id="notice" role="status">Đang kết nối Key Server và tám client…</span><span>AES-256-GCM · TCP · LKH</span></footer>
+  </div>
+</body>
+</html>
