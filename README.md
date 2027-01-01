@@ -3,7 +3,7 @@
 ## 1. Thông tin chung
 
 - **Thông tin trường**: Khoa Công nghệ Thông tin 2, Học viện Công nghệ Bưu chính Viễn thông - Phân viện Thành phố Hồ Chí Minh.
-- **Thông tin môn học phần**: INT1405 Hệ thống Phân tán · Chương 10
+- **Thông tin môn học phần**: INT1405 Hệ thống Phân tán
 
 ## 2. Thông tin sinh viên
 
@@ -13,9 +13,12 @@
 
 ## 3. Đề bài và mục tiêu
 
+**Bài thực hành thuộc Chương 10 — Cơ chế, quản lý và thực hành bảo mật**  
+*Security Mechanisms, Management, and Practice*
+
 Quản lý tám vị trí thành viên bằng cây LKH. Đổi khóa khi thành viên vào hoặc rời nhóm, mã hóa multicast bằng AES-256-GCM và kiểm tra quyền ABAC theo vai trò, hành động và thời gian.
 
-**Tài liệu tham khảo** — Bài giảng 10 *Security Mechanisms*, slide 36–40 (trang 41–45 của PDF).
+**Vị trí đề bài** — Trang 41–45 của tệp PDF bài giảng (slide 36–40).
 
 Backend Python; frontend HTML/CSS và JavaScript thuần. AES-256-GCM dùng thư viện **cryptography**.
 
